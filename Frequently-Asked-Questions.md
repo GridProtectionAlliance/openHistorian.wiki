@@ -1,4 +1,3 @@
-# Frequently Asked Questions:
 [How to enable logging for installation](#how-to-enable-logging-for-installation)
 
 ## How to Enable Logging for Installation:
