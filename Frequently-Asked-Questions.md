@@ -4,4 +4,4 @@
 1. Navigate to the directory where the installer is located.
 * Shift right-click
 * Select "Open command window here"
-* Type: `msiexec /i openHistorianSetup.msi /l*v opehHistorianSetup.log`
+* Type: `msiexec /i openHistorianSetup.msi /l*v openHistorianSetup.log`
