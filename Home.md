@@ -21,7 +21,7 @@ The openHistorian 2.0 has been optimized for:
 ![openHistorian Services](https://github.com/GridProtectionAlliance/openHistorian/blob/master/Source/Documentation/wiki/files/openHistorianServices.png)
 
 ## Helpful links
-* [Installation guide](Installation Intro)
+* [Installation guide](Installation Guide)
 * [FAQ](Frequently Asked Questions)
 
  Thank you for your interest!
