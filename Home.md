@@ -20,7 +20,7 @@ The openHistorian 2.0 has been optimized for:
 
 ![openHistorian Services](https://github.com/GridProtectionAlliance/openHistorian/blob/master/Source/Documentation/wiki/files/openHistorianServices.png)
 
- ## Helpful links
+## Helpful links
 * [Installation guide](Installation Intro)
 * [FAQ](Frequently Asked Questions)
 
