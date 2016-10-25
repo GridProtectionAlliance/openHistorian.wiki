@@ -34,4 +34,4 @@
 
 
 ## Next Steps
-* [Running the configuration setup utility](Configuration Setup Utility)
+* [Running the configuration setup utility](Using the Configuration Setup Utility)
