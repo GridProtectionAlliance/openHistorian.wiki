@@ -1,4 +1,4 @@
-[![openHistorian](https://github.com/GridProtectionAlliance/openHistorian/blob/master/Source/Documentation/wiki/openHistorian_Logo.png)](https://github.com/GridProtectionAlliance/openHistorian/blob/master/Source/Documentation/wiki/OpenHistorian.md)
+![Logo](http://gridprotectionalliance.org/images/products/icons%2064/openHistorian.png)![Banner](https://raw.githubusercontent.com/GridProtectionAlliance/openHistorian/master/Source/Documentation/Readme%20files/openHistorian2.png)
 
 |   |   |   |   |
 |---|---|---|---|
