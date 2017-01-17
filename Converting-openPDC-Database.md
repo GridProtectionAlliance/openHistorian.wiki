@@ -8,9 +8,9 @@ If you have been using the Historian 1.0 included in the openPDC, want to upgrad
 * Start the openHistorian Manager.
 * Go to `Inputs` -> `Subscription Based Inputs` -> `Create Internal Subscription`.
 * Enter "PDC" for the `Name` and `Acronym`, enter "xyz" for the `Hostname` (This will be changed later), enter "6165" for the `Port`, leave the `UDP Port` checkbox unchecked and save.  
-![](Files/ConvertingOpenPDCDatabase.files/CreateInternalSubscription1.PNG)
+![](Files/ConvertingOpenPDCDatabase.files/CreateInternalSubscription1.png)
 * Select "PPA" as the `Historian` and save.  
-![](Files/ConvertingOpenPDCDatabase.files/CreateInternalSubscription2.PNG)
+![](Files/ConvertingOpenPDCDatabase.files/CreateInternalSubscription2.png)
 * Go to `Inputs` -> `Browse Input Devices`.  
     * For each input device that is not a concentrator, change the `Concentrator` to  "PDC" and save.  
     ![](Files/ConvertingOpenPDCDatabase.files/ChangeConcentrator.png)
