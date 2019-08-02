@@ -2,7 +2,7 @@
 
 ### Adding SSL
 
-1) [Create self-signed](#creating-a-trusted-self-signed-certificate-on-windows) or [obtain](https://letsencrypt.org/) an SSL certificate
+1) [Create a self-signed](#creating-a-trusted-self-signed-certificate-on-windows) or [obtain](https://letsencrypt.org/) an SSL certificate
 > Note that certificate must be installed to _Local Computer / Personal / Certificates_ in order for it to be associated with self-hosted web port.
 2) Copy the "thumbprint" from the certificate details with no spaces - this will become `certhash` parameter replacing `YOUR_CERT_HASH` in commands below.
 3) Open an administrator command prompt and run the following commands:
