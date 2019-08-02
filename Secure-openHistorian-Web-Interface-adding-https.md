@@ -56,7 +56,7 @@ New-SelfSignedCertificate -FriendlyName "openHistorian Self-Signed Certificate" 
 4) Press `Ctrl+M` (or select `File > Add/Remove Snap-in...`)
 5) Select `Certificates` and click `Add`
 6) Select `Computer account` and click `Next >`
-7) Select `Local computer: (the computer the console is running on)` and click `Finish`, then click `OK`
+7) Make sure `Local computer: (the computer the console is running on)` is selected and click `Finish` then `OK`
 8) Navigate to the `Console Root / Certificates (Local Computer) / Personal / Certificates` folder
 9) Right-click on `openHistorianSSL` certificate and select `Copy`
 10) Navigate to the `Console Root / Certificates (Local Computer) / Trusted Root Certification Authorities / Certificates` folder
