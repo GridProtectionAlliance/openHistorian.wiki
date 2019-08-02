@@ -68,6 +68,6 @@ New-SelfSignedCertificate -FriendlyName "openHistorian Self-Signed Certificate" 
 9) Right-click on `openHistorianSSL` certificate and select `Copy`
 10) Navigate to the `Console Root / Certificates (Local Computer) / Trusted Root Certification Authorities / Certificates` folder
 11) Right-click on the `Certificates` sub-folder of `Trusted Root Certification Authorities` in the tree and select `Paste`
-12) The `openHistorianSSL` certificate should now be in the `Trusted Root Certification Authorities / Certificates` folder and now trusted by the local system
+12) The `openHistorianSSL` certificate should now be in the `Trusted Root Certification Authorities / Certificates` folder and be trusted by the local system
 
 
