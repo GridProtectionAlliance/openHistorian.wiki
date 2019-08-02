@@ -55,7 +55,7 @@ New-SelfSignedCertificate -FriendlyName "openHistorian Self-Signed Certificate" 
 3) Run `mmc.exe'
 4) Press `Ctrl+M` (or select `File > Add/Remove Snap-in...`)
 5) Select `Certificates` and click `Add`
-6) Select `Computer account` and click `Next >'
+6) Select `Computer account` and click `Next >`
 7) Select `Local computer: (the computer the console is running on)` and click `Finish`, then click `OK`
 8) Navigate to the `Console Root / Certificates (Local Computer) / Personal / Certificates` folder
 9) Right-click on `openHistorianSSL` certificate and select `Copy`
