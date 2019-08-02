@@ -53,7 +53,7 @@ New-SelfSignedCertificate -FriendlyName "openHistorian Self-Signed Certificate" 
 ```
 > Note that the `-NotAfter (Get-Date).AddYears(3)` parameter at the end of the command says the certificate will expire in three years.
 
-> Also, the `Thumbprint` value shown on the screen after the PowerShell command successfully ran will be needed for step 3 when [adding ssl](#adding-ssl). Go ahead and copy this and save it for later as this will be your `YOUR_CERT_HASH` replacement value.
+> Also, the `Thumbprint` value shown on the screen after the PowerShell command successfully ran will be needed for step 3 when [adding ssl](#adding-ssl). Go ahead and copy this and save it for later as this will be the replacement value for `YOUR_CERT_HASH`.
 3) Run `mmc.exe'
 4) Press `Ctrl+M` (or select `File > Add/Remove Snap-in...`)
 5) Select `Certificates` and click `Add`
