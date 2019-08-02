@@ -13,14 +13,14 @@ netsh http add sslcert ipport=0.0.0.0:8181 appid="{F65126E5-E27A-49DF-8188-1CDE7
 
 netsh http add urlacl url=https://+:8181/ user=Everyone
 ```
-> Port `8181` is selected as the _secure_ port for SSL binding since port `8180` is preconfigured for non-SSL bindings, i.e., `http`, by default during installation. You will need to delete the existing urlacl bindings for `8080` if you want to continue to use this port. Currently the self-hosted web service only listens on one port, so its usage will be SSL or not.
+> Port `8181` is selected as the _secure_ port for SSL binding here since port `8180` is preconfigured for non-SSL bindings, i.e., `http`, by default during installation. You will need to delete the existing _urlacl_ bindings for `8080` if you want to continue to use this port, see [removing ssl](#removing-ssl) section below. Currently the self-hosted web service only listens on one port, so its usage will be SSL or not.
 
 > The `appID` parameter came from the `[assembly: Guid("value")]` from `AssemblyInfo.cs` in the `openHistorian` service.
 4) Make sure `openHistorian` service is not running and update the following setting in the `openHistorian.exe.config` file:
 ```
 <add name="WebHostURL" value="https://+:8181" description="The web hosting URL for remote system management." encrypted="false" />
 ```
-> Note that you can also run the `XML Configuration Editor` for the openHistorian to make this change. Using this tool, navigate to the `systemSettings` section and find the key called `WebHostURL` changing the value from `http://+:8181` to `https://+:8181`. Clicking `Save Settings` will stop the openHistorian service, save the configuration change and automatically restart the openHistorian.
+> Note that you can also run the `XML Configuration Editor` for the openHistorian to make this change. Using this tool, navigate to the `systemSettings` section and find the key called `WebHostURL` changing the value from `http://+:8180` to `https://+:8181`. Clicking `Save Settings` will stop the openHistorian service, save the configuration change and automatically restart the openHistorian.
 5) Make sure when navigating to openHistorian to use new port and specify `https`:
 ```
 https://localhost:8181/
@@ -33,8 +33,13 @@ https://localhost:8181/
 netsh http delete sslcert ipport=[::0]:8181
 
 netsh http delete sslcert ipport=0.0.0.0:8181
-```
 
+netsh http delete urlacl url=https://+:8181/
+```
+2) Ensuring `openHistorian` service is not running, update the following setting in the `openHistorian.exe.config` file:
+```
+<add name="WebHostURL" value="http://+:8180" description="The web hosting URL for remote system management." encrypted="false" />
+```
 ## For a [Mono](https://www.mono-project.com/) hosted instance running on other platforms:
 Instructions are similar but instead use the `httpcfg` tool:
 
