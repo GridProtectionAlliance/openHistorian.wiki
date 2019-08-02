@@ -36,7 +36,7 @@ netsh http delete sslcert ipport=0.0.0.0:8181
 
 netsh http delete urlacl url=https://+:8181/
 ```
-2) Ensuring `openHistorian` service is not running, update the following setting in the `openHistorian.exe.config` file:
+2) Ensuring `openHistorian` service is not running, update the following setting in the `openHistorian.exe.config` file changing the value from `https://+:8181` back to `http://+:8180`:
 ```
 <add name="WebHostURL" value="http://+:8180" description="The web hosting URL for remote system management." encrypted="false" />
 ```
