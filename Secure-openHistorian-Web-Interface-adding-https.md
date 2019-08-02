@@ -45,6 +45,9 @@ netsh http delete urlacl url=https://+:8181/
 ```
 
 ### Creating a Trusted Self-Signed Certificate (Windows)
+
+**_Steps 1-2 create the self-signed certificate:_**
+
 1) Run `Windows PowerShell` as an Administrator
 2) Run the following PowerShell command:
 ```
@@ -53,6 +56,9 @@ New-SelfSignedCertificate -FriendlyName "openHistorian Self-Signed Certificate" 
 > Note that the `-NotAfter (Get-Date).AddYears(3)` parameter at the end of the command says the certificate will expire in three years.
 
 > Also, the `Thumbprint` value shown on the screen after the PowerShell command successfully ran will be needed for step 3 when [adding ssl](#adding-ssl). Go ahead and copy this and save it for later as this will be the replacement value for `YOUR_CERT_HASH`.
+
+**_Steps 3-12 add the certificate to the Windows trusted certificate store:_**
+
 3) Run `mmc.exe'
 4) Press `Ctrl+M` (or select `File > Add/Remove Snap-in...`)
 5) Select `Certificates` and click `Add`
