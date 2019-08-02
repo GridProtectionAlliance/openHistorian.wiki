@@ -1,8 +1,12 @@
-## To add transport layer security (TLS/SSL) to the self-hosted openHistorian web interface on a Windows platform, follow these steps:
+## Adding Transport Layer Security (TLS/SSL) to the Self-Hosted openHistorian Web Interface
+
+Note that these instructions target a Windows deployment. Instructions for non-Windows platforms running with [Mono](https://www.mono-project.com/) will have similar instructions but instead use the `httpcfg` tool:
+
+http://manpages.ubuntu.com/manpages/xenial/man1/httpcfg.1.html
 
 ### Adding SSL
 
-1) [Create a self-signed](#creating-a-trusted-self-signed-certificate-on-windows) or [obtain](https://letsencrypt.org/) an SSL certificate
+1) [Create a self-signed](#creating-a-trusted-self-signed-certificate-windows) or [obtain](https://letsencrypt.org/) an SSL certificate
 > Note that certificate must be installed to _Local Computer / Personal / Certificates_ in order for it to be associated with self-hosted web port.
 2) Copy the "thumbprint" from the certificate details with no spaces - this will become `certhash` parameter replacing `YOUR_CERT_HASH` in commands below.
 3) Open an administrator command prompt and run the following commands:
@@ -40,12 +44,8 @@ netsh http delete urlacl url=https://+:8181/
 ```
 <add name="WebHostURL" value="http://+:8180" description="The web hosting URL for remote system management." encrypted="false" />
 ```
-## For a [Mono](https://www.mono-project.com/) hosted instance running on other platforms:
-Instructions are similar but instead use the `httpcfg` tool:
 
-http://manpages.ubuntu.com/manpages/xenial/man1/httpcfg.1.html
-
-## Creating a Trusted Self-Signed Certificate on Windows
+### Creating a Trusted Self-Signed Certificate (Windows)
 1) Run `Windows PowerShell` as an Administrator
 2) Run the following PowerShell command:
 ```
