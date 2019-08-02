@@ -13,6 +13,8 @@ netsh http add sslcert ipport=0.0.0.0:8181 appid="{F65126E5-E27A-49DF-8188-1CDE7
 
 netsh http add urlacl url=https://+:8181/ user=Everyone
 ```
+> Port `8181` is selected as the _secure_ port for SSL binding since port `8180` is preconfigured for non-SSL bindings, i.e., `http`, by default during installation. You can delete the existing urlacl bindings for `8080` if you want to continue to use this port. Currently the self-hosted web service only listens on one port, so its usage will be SSL or not.
+
 > The `appID` parameter came from the `[assembly: Guid("value")]` from `AssemblyInfo.cs` in the `openHistorian` service.
 4) Make sure `openHistorian` service is not running and update the following setting in the `openHistorian.exe.config` file:
 ```
