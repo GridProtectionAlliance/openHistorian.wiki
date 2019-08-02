@@ -26,9 +26,8 @@ netsh http add urlacl url=https://+:8181/ user=Everyone
 ```
 > Note that you can also run the `XML Configuration Editor` for the openHistorian to make this change. Using this tool, navigate to the `systemSettings` section and find the key called `WebHostURL` changing the value from `http://+:8180` to `https://+:8181`. Clicking `Save Settings` will stop the openHistorian service, save the configuration change and automatically restart the openHistorian.
 5) Make sure when navigating to openHistorian to use the new port and specify `https`:
-```
-https://localhost:8181/
-```
+
+[`https://localhost:8181/`](https://localhost:8181/)
 
 ### Removing SSL
 
