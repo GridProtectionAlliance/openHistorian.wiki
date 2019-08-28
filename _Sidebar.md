@@ -3,4 +3,5 @@
 * [Installation Guide](Installation-Guide)
 * [Secure openHistorian Web Interface adding https](Secure-openHistorian-Web-Interface-adding-https)
 * [Configuring Multiple Archive Locations](Configuring-Multiple-Archive-Locations)
+* [Limit Total Archive Days](Limit-Total-Archive-Days)
 * [Converting from openPDC Configuration](Converting-openPDC-Database)
