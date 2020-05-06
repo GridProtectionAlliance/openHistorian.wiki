@@ -8,7 +8,7 @@
 The openHistorian administered by the [Grid Protection Alliance](http://www.gridprotectionalliance.org/)(GPA) is a system for collecting, archiving, retrieving and displaying time-series event data in real-time from multiple data sources.
 
 A version of the openHistorian (Version 1.0) has been included with the [openPDC](https://github.com/GridProtectionAlliance/openPDC) since its initial release in 2009.  This project is intended to extend and productize this initial version of the openHistorian to improve its performance and its flexibility to store and retrieve a broader range of time-series data types.
-This work on the openHistorian 2.0 began in early 2012.  This site has been established so the community can follow and participate in this development activity. A beta release of the openHistorian is anticipated in the Spring of 2015.
+This work on the openHistorian 2.0 began in early 2012.  This site has been established so the community can follow and participate in this development activity. See [current releases](https://github.com/GridProtectionAlliance/openHistorian/releases).
 
 The openHistorian 2.0 has been optimized for:
 
