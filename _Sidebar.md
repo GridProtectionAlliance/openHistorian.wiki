@@ -5,3 +5,4 @@
 * [Configuring Multiple Archive Locations](Configuring-Multiple-Archive-Locations)
 * [Limit Total Archive Days](Limit-Total-Archive-Days)
 * [Converting from openPDC Configuration](Converting-openPDC-Database)
+* [Manual Upgrade of Grafana](Manual-Upgrade-of-Grafana-within-openHistorian)
