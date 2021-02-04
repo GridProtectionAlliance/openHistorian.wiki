@@ -1,3 +1,5 @@
+**_Note these instructions are for openHistorian 2.0 specifically, these steps will not work for openHistorian 1.0 archives, e.g., the command `STAT` archive. You can change archive settings for the 1.0 historian in the host config file, e.g., `openHistorian.exe.config` -- we suggest making changes to this file by running the `XML Configuration Editor` tool._**
+
 The openHistorian configuration string parameter “MaximumArchiveDays” is used to limit total number archive days of data to save. The connection string parameter is stored in the configuration database along with the openHistorian adapter.
 
 To set the parameter, open the openHistorian Manager application (UI not web), and navigate to “Outputs / Historian Instances” from the main menu.
