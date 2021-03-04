@@ -115,7 +115,7 @@ Right-click on `ConfigurationSetupUtility.exe` (found in `C:\Program Files\{NAME
 
 Continue clicking Next until you get to the final screen. On the last screen, **uncheck** both "Start the openHistorian" and "Start openHistorian Manager" and then click Finish.
 
-## 6. Configure Application Settings
+## 5. Configure Application Settings
 
 Open `openHistorian.exe.config` found in `C:\Program Files\{NAME}`.
 
@@ -175,7 +175,7 @@ Save `openHistorian.exe.config` in `C:\Program Files\{NAME}`, replacing the orig
 
 > Note that saving file may require administrator privileges.
 
-## 7. Configure Console Settings
+## 6. Configure Console Settings
 
 Open `openHistorianConsole.exe.config` in WordPad, which is found in the `C:\Program Files\{Name}` folder, and then copy the contents into Notepad. This ensures the line breaks appear correctly.
 
@@ -191,7 +191,7 @@ Open `openHistorianConsole.exe.config` in WordPad, which is found in the `C:\Pro
 
 Save `openHistorianConsole.exe.config` and place it in `C:\Program Files\{NAME}`, replacing the original file.
 
-## 8. Configure Windows Firewall
+## 7. Configure Windows Firewall
 
 1. Open Windows Firewall > Allow app or feature > Change settings > Allow another app...
    - Choose `C:\Program Files\{NAME}\openHistorian.exe`
@@ -207,10 +207,22 @@ Save `openHistorianConsole.exe.config` and place it in `C:\Program Files\{NAME}`
 
    > This grants permission for the MSA to run an HTTP service on the specified port.
 
-## 9. Initialize the Service
+## 8. Initialize the Service
 
 1. Open "Windows Services" > select the newly-installed openHistorian service instance (`{NAME}`) and choose Start.
 
 1. Run `openHistorianConsole.exe`, which is found in `C:\Program Files\{NAME}`, and verify that it connects successfully.
 
 1. Open a web browser and navigate to `http://localhost:{WEBPORT}` to verify proper operation.
+
+## 9. Update openHistorian Manager Service Ports
+
+1. Run the instance specific openHistorian Manager application found in the found in `C:\Program Files\{NAME}`
+
+1. Navigate to `System > Manage Nodes` from the manager menu
+
+1. Update the `Settings` string as follows:<br>
+   `RemoteStatusServerConnectionString={server=localhost:{REMOTEPORT}; integratedSecurity=true}; dataPublisherPort={GEPPORT}`
+ 
+    Example:<br>
+    `RemoteStatusServerConnectionString={server=localhost:8511; integratedSecurity=true}; dataPublisherPort=6275`
