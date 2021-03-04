@@ -21,6 +21,8 @@ These steps enable multiple openHistorian Windows service instances to run on th
    | Port number for GEP (e.g., 6175-6299) | `{GEPPORT}` | `6175`, `6275`
    | Port number for hosted Grafana (e.g., 8185-8199) | `{GRAFANAPORT}` | `8185`, `8195`
 
+> The ports listed above are consider "primary" services, however, there are other ports for lesser used services as well. When one or more instances of the openHistorian are configured to use the same service ports, the service for that port will only be available on the openHistorian that starts first. To change "all" relevant ports, see the [full port listing](https://github.com/GridProtectionAlliance/gsf/blob/master/Source/Documentation/TSF%20Default%20Ports.pdf) and follow similar instructions for updating ports numbers as found below.
+
 ## 1. Download and Stage the Binaries
 
 > We cannot use the packaged openHistorian installer because we need to customize the Windows service details. Download the openHistorian binaries from Grid Protection Alliance's GitHub page:
