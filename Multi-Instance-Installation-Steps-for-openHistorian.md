@@ -19,6 +19,7 @@ These steps enable multiple openHistorian Windows service instances to run on th
    | Port number for STTP (e.g., 7175-7299) | `{STTPPORT}` | `7175`, `7275`
    | Port number for STTPS (e.g., 7177-7299) | `{STTPSPORT}` | `7177`, `7277`
    | Port number for GEP (e.g., 6175-6299) | `{GEPPORT}` | `6175`, `6275`
+   | Port number for hosted Grafana (e.g., 8185-8199) | `{GRAFANAPORT}` | `8185`, `8195`
 
 ## 1. Download and Stage the Binaries
 
@@ -115,7 +116,7 @@ Right-click on `ConfigurationSetupUtility.exe` (found in `C:\Program Files\{NAME
 
 Continue clicking Next until you get to the final screen. On the last screen, **uncheck** both "Start the openHistorian" and "Start openHistorian Manager" and then click Finish.
 
-## 5. Configure Application Settings
+## 5. Update openHistorian Service Configuration Settings
 
 Open `openHistorian.exe.config` found in `C:\Program Files\{NAME}`.
 
@@ -169,15 +170,55 @@ Open `openHistorian.exe.config` found in `C:\Program Files\{NAME}`.
    Example:<br>
    `<add name="ConfigurationString" value="Port=6275" .../>`
 
+### Hosted Grafana Web Port
+
+1. Go to "configuration" > "categorizedSettings" > "grafanaHosting" > "HostedURL"
+
+1. Change the HostedURL port number:<br>
+   `<add name="HostedURL" value="http://localhost:{GRAFANAPORT}" .../>`
+
+   Example:<br>
+   `<add name="HostedURL" value="http://localhost:8195" .../>`
+
 ### Save Configuration File Updates
 
 Save `openHistorian.exe.config` in `C:\Program Files\{NAME}`, replacing the original file.
 
 > Note that saving file may require administrator privileges.
 
-## 6. Configure Console Settings
+## 6. Update Hosted Grafana INI Configuration Settings
 
-Open `openHistorianConsole.exe.config` in WordPad, which is found in the `C:\Program Files\{Name}` folder, and then copy the contents into Notepad. This ensures the line breaks appear correctly.
+Open `custom.ini` found in `C:\Program Files\{NAME}\Grafana\conf`.
+
+### Grafana Web Host Port
+
+1. Go to "[server]" > "http_port"
+
+1. Change the http_port number:<br>
+   `http_port = {GRAFANAPORT}`
+
+   Example:<br>
+   `http_port = 8195`
+
+### openHistorian Proxy Web Host Port
+
+1. Go to "[server]" > "root_url"
+
+1. Change the root_url web port number (leave `${HOSTNAME}` as-is):<br>
+   `root_url = http://${HOSTNAME}:{WEBPORT}/grafana/`
+
+   Example:<br>
+   `root_url = http://${HOSTNAME}:8190/grafana/`
+
+### Save INI File Updates
+
+Save `custom.ini` in `C:\Program Files\{NAME}\Grafana\conf`, replacing the original file.
+
+> Note that saving file may require administrator privileges.
+
+## 7. Configure Console Settings
+
+Open `openHistorianConsole.exe.config` found in `C:\Program Files\{NAME}`.
 
 ### Remoting Port
 
@@ -191,12 +232,11 @@ Open `openHistorianConsole.exe.config` in WordPad, which is found in the `C:\Pro
 
 Save `openHistorianConsole.exe.config` and place it in `C:\Program Files\{NAME}`, replacing the original file.
 
-## 7. Configure Windows Firewall
+## 8. Configure Windows Firewall
 
 1. Open Windows Firewall > Allow app or feature > Change settings > Allow another app...
    - Choose `C:\Program Files\{NAME}\openHistorian.exe`
    - Check the "Domain" box for the newly-added openHistorian entry
-
 
 1. When using an MSA account, open Windows Command Prompt in administrator mode and run this command, substituting `{WEBPORT}` and `{MSA}` with the correct values:
 
@@ -207,7 +247,7 @@ Save `openHistorianConsole.exe.config` and place it in `C:\Program Files\{NAME}`
 
    > This grants permission for the MSA to run an HTTP service on the specified port.
 
-## 8. Initialize the Service
+## 9. Initialize the Service
 
 1. Open "Windows Services" > select the newly-installed openHistorian service instance (`{NAME}`) and choose Start.
 
@@ -215,7 +255,7 @@ Save `openHistorianConsole.exe.config` and place it in `C:\Program Files\{NAME}`
 
 1. Open a web browser and navigate to `http://localhost:{WEBPORT}` to verify proper operation.
 
-## 9. Update openHistorian Manager Service Ports
+## 10. Update openHistorian Manager Service Ports
 
 1. Run the instance specific openHistorian Manager application found in the found in `C:\Program Files\{NAME}`
 
