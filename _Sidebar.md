@@ -7,3 +7,4 @@
 * [Converting from openPDC Configuration](Converting-openPDC-Database)
 * [Manual Upgrade of Grafana](Manual-Upgrade-of-Grafana-within-openHistorian)
 * [openHistorian 2.0 Archive Size Estimator](openHistorian-2.0-Archive-Size-Estimator)
+* [Multi Instance Installation Steps for openHistorian](Multi-Instance-Installation-Steps-for-openHistorian)
