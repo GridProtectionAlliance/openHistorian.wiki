@@ -16,6 +16,9 @@ These steps enable multiple openHistorian Windows service instances to run on th
    | Port number for the low-level data channel (e.g., 38400-38499) | `{DATAPORT}` | `38402`, `38403`
    | Port number for the web host (e.g., 8180-8199) | `{WEBPORT}` | `8180`, `8190`
    | Port number for the remoting host (e.g., 8510-8529) | `{REMOTEPORT}` | `8510`, `8511`
+   | Port number for STTP (e.g., 7175-7299) | `{STTPPORT}` | `7175`, `7275`
+   | Port number for STTPS (e.g., 7177-7299) | `{STTPSPORT}` | `7177`, `7277`
+   | Port number for GEP (e.g., 6175-6299) | `{GEPPORT}` | `6175`, `6275`
 
 ## 1. Download and Stage the Binaries
 
@@ -135,6 +138,38 @@ Open `openHistorian.exe.config` found in `C:\Program Files\{NAME}`.
 
    Example:<br>
    `<add name="ConfigurationString" value="Port=8511" .../>`
+
+### STTP Data Publisher Port
+
+1. Go to "configuration" > "categorizedSettings" > "sttpdatapublisher" > "ConfigurationString"
+
+1. Change the ConfigurationString port number:<br>
+   `<add name="ConfigurationString" value="Port={STTPPORT}" .../>`
+
+   Example:<br>
+   `<add name="ConfigurationString" value="Port=7275" .../>`
+
+### STTP Secure Data Publisher Port
+
+1. Go to "configuration" > "categorizedSettings" > "sttpsdatapublisher" > "ConfigurationString"
+
+1. Change the ConfigurationString port number:<br>
+   `<add name="ConfigurationString" value="Port={STTPSPORT}" .../>`
+
+   Example:<br>
+   `<add name="ConfigurationString" value="Port=7277" .../>`
+
+### GEP Data Publisher Port
+
+1. Go to "configuration" > "categorizedSettings" > "internaldatapublisher" > "ConfigurationString"
+
+1. Change the ConfigurationString port number:<br>
+   `<add name="ConfigurationString" value="Port={GEPPORT}" .../>`
+
+   Example:<br>
+   `<add name="ConfigurationString" value="Port=6275" .../>`
+
+### Save Configuration File Updates
 
 Save `openHistorian.exe.config` in `C:\Program Files\{NAME}`, replacing the original file.
 
